@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+.row::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+[class*="col-"] {
+  float: left;
+  padding: 15px;
+  width: 100%;
+}
+html {
+  font-family: "Lucida Sans", sans-serif;
+  height: 100%;
+}
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.header {
+  background-color: #001f3f; 
+  color: #ffffff;
+  padding: 15px;
+  text-align: center;
+}
+
+.menu ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+.menu li {
+  padding: 10px;
+  margin-bottom: 7px;
+  background-color: #003366; 
+  color: #ffffff;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+  transition: background-color 0.3s;
+}
+.menu li:hover {
+  background-color: #004080; 
+}
+.menu li.active {
+  background-color: #0047ab; 
+}
+
+.aside {
+  background-color: #005f99; 
+  padding: 15px;
+  color: #ffffff;
+  text-align: center;
+  font-size: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0  1px 2px rgba(0,0,0,0.24);
+}
+
+#content {
+  transition: all 0.3s ease-in-out;
+}
+
+.footer {
+  background-color: #001f3f;
+  color: #ffffff;
+  text-align: center;
+  font-size: 12px;
+  padding: 15px;
+  margin-top: auto;
+}
+
+[class*="col-"] {width: 100%;}
+@media only screen and (min-width: 768px) {
+  .col-1 {width: 8.33%;}
+  .col-2 {width: 16.66%;}
+  .col-3 {width: 25%;}
+  .col-4 {width: 33.33%;}
+  .col-5 {width: 41.66%;}
+  .col-6 {width: 50%;}
+  .col-7 {width: 58.33%;}
+  .col-8 {width: 66.66%;}
+  .col-9 {width: 75%;}
+  .col-10 {width: 83.33%;}
+  .col-11 {width: 91.66%;}
+  .col-12 {width: 100%;} 
+
+  .col-3-right {
+    width: 25%;
+    float: right;
+    padding: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Welcome To My Page</h1>
+</div>
+
+<div class="row">
+  <div class="col-3 menu">
+    <ul>
+      <li onclick="showContent('about', this)" class="active">ABOUT ME</li>
+      <li onclick="showContent('skills', this)">SKILLS</li>
+      <li onclick="showContent('hobbies', this)">HOBBIES</li>
+      <li onclick="showContent('wishlist', this)">WISHLIST</li>
+    </ul>
+  </div>
+
+  <div class="col-6">
+    <div id="content">
+      <h1>About Me</h1>
+      <p>Hello, I am Gabrielle Kin. I study at ISPSC Sta. Maria as a college student. 
+      I enjoy learning new things and improving myself little by little. 
+      Im interested in technology and like working on tasks that test my skills and teach me something new.</p>
+
+      <p>I always believe that learning never ends, and I try to do my best in school and in everyday life.</p>
+    </div>
+  </div>
+
+  <div class="col-3-right">
+    <div class="aside">
+      <h2>Contact</h2>
+      <p>09617639564</p>
+      <h2>Facebook</h2>
+      <p>Gabrielle Kin</p>
+      <h2>Instagram</h2>
+      <p>beille kin</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function showContent(section, element) {
+  let content = document.getElementById("content");
+
+  document.querySelectorAll(".menu li").forEach(li => li.classList.remove("active"));
+  element.classList.add("active");
+
+  if (section === "about") {
+    content.innerHTML =
+      "<h1>About Me</h1>" +
+      "<p>Hello, I am Gabrielle Kin. I study at ISPSC Sta. Maria as a college student. " +
+      "I enjoy learning new things and improving myself little by little. " +
+      "Im interested in technology and like working on tasks that test my skills and teach me something new.</p>" +
+      "<p>I always believe that learning never ends, and I try to do my best in school and in everyday life.</p>";
+      
+  } else if (section === "skills") {
+    content.innerHTML =
+      "<h1>Skills</h1>" +
+      "<p>- Adapting <br>" +
+      "- Micro Management <br>" +
+      "- Responsibility <br></p>";
+      
+  } else if (section === "hobbies") {
+    content.innerHTML =
+      "<h1>Hobbies</h1>" +
+      "<p>- Playing PUBG Mobile <br>" +
+      "- Watching Anime <br>" +
+      "- Fishing</p>";
+      
+  } else if (section === "wishlist") {
+    content.innerHTML =
+      "<h1>Wishlist</h1>" +
+      "<p>- To be Pro Player in PUBG <br>" +
+      "- Marry my GF <br>" +
+      "- Travel Around the World</p>";
+  }
+}
+</script>
+
+<div class="footer">
+  <p>&copy; 2025 My Personal Page</p>
+</div>
+
+</body>
+</html>
